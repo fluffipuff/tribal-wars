@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<title>FLOVO COUNTDOWN</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Uncial+Antiqua&family=EB+Garamond:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    font-family: 'EB Garamond', serif;
+    color: #f5e6c8;
+    text-align: center;
+    overflow-x: hidden;
+    background: black;
+}
+
+/* 🔥 NOISY BACKGROUND */
+body::before {
+    content: "";
+    position: fixed;
+    width: 200%;
+    height: 200%;
+    background:
+        url("https://www.transparenttextures.com/patterns/asfalt-dark.png"),
+        radial-gradient(circle at bottom, rgba(255,80,0,0.3), transparent 70%);
+    opacity: 0.6;
+    animation: moveNoise 15s linear infinite;
+    z-index: -4;
+}
+
+@keyframes moveNoise {
+    from { transform: translate(0,0); }
+    to { transform: translate(-300px,-300px); }
+}
+
+/* 🏚️ VILLAGE */
+.village {
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    height: 160px;
+    background: black;
+    clip-path: polygon(
+        0% 100%, 0% 60%, 8% 70%, 12% 50%, 18% 72%, 
+        28% 55%, 34% 75%, 42% 60%, 50% 82%, 58% 55%, 
+        66% 75%, 74% 50%, 82% 70%, 90% 60%, 100% 65%, 100% 100%
+    );
+    z-index: -1;
+}
+
+/* 🔥 FIRE STRIPS */
+.fire {
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    height: 180px;
+    z-index: -2;
+    display: flex;
+    gap: 2px;
+}
+
+.flame {
+    flex: 1;
+    height: 100%;
+    background: linear-gradient(to top, red, orange, transparent);
+    animation: flameMove 0.4s infinite ease-in-out alternate;
+    opacity: 0.8;
+    filter: blur(2px);
+}
+
+@keyframes flameMove {
+    from { transform: scaleY(0.8); }
+    to { transform: scaleY(1.3); }
+}
+
+/* TITLE */
+h1 {
+    font-family: 'Uncial Antiqua', cursive;
+    font-size: 56px;
+    margin-top: 20px;
+    text-shadow: 0 0 10px red, 0 0 40px orange;
+}
+
+/* MASSIVE COUNTDOWN */
+.countdown {
+    font-size: 140px;
+    margin: 30px 0;
+    color: #ff2a2a;
+    text-shadow:
+        0 0 20px red,
+        0 0 60px orange,
+        0 0 120px red;
+    animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.08); }
+    100% { transform: scale(1); }
+}
+
+/* JUDGMENT MODE */
+.judgment {
+    animation: flash 0.5s infinite;
+}
+
+@keyframes flash {
+    0% { background: black; }
+    50% { background: #2a0000; }
+    100% { background: black; }
+}
+
+/* TEXT BLOCK */
+.pillory {
+    margin: 40px auto;
+    padding: 35px;
+    width: 75%;
+    max-width: 800px;
+
+    border: 8px solid #6b3e1f;
+    border-radius: 12px;
+
+    background: linear-gradient(rgba(20,10,5,0.92), rgba(10,5,2,0.95));
+
+    box-shadow:
+        0 0 40px rgba(255, 100, 0, 0.6),
+        inset 0 0 30px rgba(0,0,0,0.8);
+
+    position: relative;
+}
+
+.pillory::before {
+    content: "⛓️ PRANGER ⛓️";
+    position: absolute;
+    top: -22px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #6b3e1f;
+    padding: 6px 20px;
+    border-radius: 6px;
+    font-family: 'Uncial Antiqua', cursive;
+}
+
+.text {
+    text-align: left;
+    white-space: pre-line;
+    font-size: 18px;
+    line-height: 1.8;
+}
+
+/* FLOATING SHAME */
+.shame-text {
+    position: fixed;
+    font-size: 42px;
+    color: red;
+    pointer-events: none;
+    animation: rise 2s forwards;
+}
+
+@keyframes rise {
+    from { transform: translateY(0); opacity: 1; }
+    to { transform: translateY(-200px); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<h1>⚔️ FLOVO COUNTDOWN ⚔️</h1>
+
+<div class="countdown" id="countdown">Lädt...</div>
+
+<div class="pillory">
+<div class="text">
+An den hochwohlgeborenen Fehlplaner Flovo,
+nunmehr öffentlich am Pranger der eigenen Glanzleistungen verweilend,
+
+So höret und staunet, ihr wackeren Mitstreiter,
+denn selten ward ein solch lehrreiches Schauspiel dargeboten wie das Wirken dieses selbsternannten Feldhauptmanns.
+
+Siehe da: Kein Dorf ward je von eigener Hand sauber gecleart,
+kein Feind aus eigener Kraft niedergerungen – nein! Stets ließ man voradeln, ließ andere die Drecksarbeit verrichten, während man selbst geschniegelt im Hintergrund verweilte und anschließend die Reste einsammelte wie ein besonders ehrgeiziger Trödler auf dem Jahrmarkt.
+
+Und was ward geadelt, fragt ihr?
+Keine Kronjuwelen, keine strategischen Perlen – sondern Schrottbuden, windschiefe Hütten und Dörfer, deren einziger Wert darin bestand, überhaupt noch auf der Karte zu existieren. Wahrlich, ein Auge für Qualität, das selbst ein Maulwurf beneiden würde.
+
+Doch damit nicht genug:
+Truppen wurden gegen Mauern gefahren, als gäbe es einen Wettstreit im sinnlosen Verheizen von Ressourcen. Kein Ziel, kein Plan, kein Ertrag – nur das dumpfe Donnern vergeudeter Heere.
+
+Und als Krönung dieses Schauspiels:
+Ein ganzes Dorf ward ihm jüngst spendiert. Ja, geschenkt!
+
+Genug ist genug.
+
+Hiermit sei kundgetan:
+Für die Dauer von zwei vollen Monden wird diesem werten Herrn keinerlei Hilfe zuteil.
+
+Und doch –
+wir schätzen dich, o Flovo… auf unsere ganz eigene Weise.
+
+So geschehe es.
+</div>
+</div>
+
+<div class="fire" id="fire"></div>
+<div class="village"></div>
+
+<script>
+let judgmentTriggered = true;
+triggerJudgment();
+judgmentTriggered = true;
+
+/* CREATE FIRE */
+const fireContainer = document.getElementById("fire");
+for (let i = 0; i < 50; i++) {
+    const f = document.createElement("div");
+    f.className = "flame";
+    f.style.animationDuration = (0.3 + Math.random() * 0.6) + "s";
+    f.style.opacity = 0.5 + Math.random() * 0.5;
+    fireContainer.appendChild(f);
+}
+
+/* COUNTDOWN */
+function updateCountdown() {
+    const now = new Date();
+    const year = now.getFullYear();
+    const end = new Date(year, 4, 31, 23, 59, 59);
+
+    const diff = end - now;
+
+    if (diff <= 0) {
+        document.getElementById("countdown").innerHTML = "🔥 ERHEBE DICH 🔥";
+
+        return;
+    }
+
+    const d = Math.floor(diff / (1000*60*60*24));
+    const h = Math.floor((diff / (1000*60*60)) % 24);
+    const m = Math.floor((diff / (1000*60)) % 60);
+    const s = Math.floor((diff / 1000) % 60);
+
+    document.getElementById("countdown").innerHTML =
+        d+"T "+h+"H "+m+"M "+s+"S";
+}
+
+setInterval(updateCountdown, 1000);
+updateCountdown();
+
+/* JUDGMENT MODE */
+function triggerJudgment() {
+    document.body.classList.add("judgment");
+
+    setInterval(() => {
+        spawnShame();
+    }, 1250);
+}
+
+/* PASSIVE SHAME */
+setInterval(() => {
+    if (!judgmentTriggered && Math.random() < 0.3) {
+        spawnShame();
+    }
+}, 1500);
+
+/* SPAWN SHAME */
+function spawnShame() {
+    const el = document.createElement("div");
+    el.className = "shame-text";
+    el.innerText = "SHAME";
+
+    el.style.left = Math.random()*100 + "vw";
+    el.style.top = (50 + Math.random()*30) + "vh";
+
+    document.body.appendChild(el);
+
+    setTimeout(() => el.remove(), 2000);
+}
+</script>
+
+</body>
+</html>
